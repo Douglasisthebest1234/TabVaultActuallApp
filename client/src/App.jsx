@@ -8,7 +8,7 @@ import Confetti from './components/Confetti.jsx';
 import SortingShow from './components/SortingShow.jsx';
 import StarScore from './components/StarScore.jsx';
 import { CloseIcon, GrabIcon, SearchIcon, SparkleIcon } from './components/Icons.jsx';
-import { api } from './api.js';
+import { ON_WEBSITE, api } from './api.js';
 import { EXAMPLE_TABS, GROUPS, emptyBoard, loadBoard, mergeInto, storeBoard, tabMatches } from './board.js';
 import { CHEERS, POKES, claimStars, levelFor, loadStars, pick, reducedMotion, storeStars } from './fun.js';
 
@@ -28,7 +28,10 @@ export default function App() {
   const [restoredId, setRestoredId] = useState(null);
   const [newVaultId, setNewVaultId] = useState(null);
   const [restoringId, setRestoringId] = useState(null);
-  const [robot, setRobot] = useState({ mood: 'idle', say: "Hi! I'm Vaulty. Tap Grab My Tabs and I'll sort them!" });
+  const [robot, setRobot] = useState({
+    mood: 'idle',
+    say: ON_WEBSITE ? "Hi! I'm Vaulty. Paste your tabs and I'll sort them!" : "Hi! I'm Vaulty. Tap Grab My Tabs and I'll sort them!",
+  });
   const [stars, setStars] = useState(loadStars);
   const [confetti, setConfetti] = useState({ burst: 0, big: false });
   const textRef = useRef(null);
@@ -217,11 +220,16 @@ export default function App() {
       <main className="wrap main">
         <form className="paste-card" onSubmit={handleSort}>
           {(grabbing || sorting) && <SortingShow label={sorting ? 'Sorting your tabs…' : 'Grabbing your tabs…'} />}
-          <button type="button" className="btn btn-grab" onClick={handleGrab} disabled={grabbing || sorting}>
-            <GrabIcon /> {grabbing ? 'Grabbing…' : 'Grab My Tabs'}
-          </button>
-          <p className="paste-hint grab-hint">Grabs every tab in this window and sorts them for you.</p>
-          <label htmlFor="tabs-input" className="paste-label">Or paste your tabs here</label>
+          {/* Grabbing tabs needs the TabVault server on your computer, so the website just has the paste box. */}
+          {!ON_WEBSITE && (
+            <>
+              <button type="button" className="btn btn-grab" onClick={handleGrab} disabled={grabbing || sorting}>
+                <GrabIcon /> {grabbing ? 'Grabbing…' : 'Grab My Tabs'}
+              </button>
+              <p className="paste-hint grab-hint">Grabs every tab in this window and sorts them for you.</p>
+            </>
+          )}
+          <label htmlFor="tabs-input" className="paste-label">{ON_WEBSITE ? 'Paste your tabs here' : 'Or paste your tabs here'}</label>
           <p className="paste-hint">One tab per line. A tab title or a link both work.</p>
           <textarea
             id="tabs-input"

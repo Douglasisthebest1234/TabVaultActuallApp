@@ -18,6 +18,12 @@ Then open http://127.0.0.1:5173.
 
 For development with live reload, run `npm run dev` and open http://localhost:5173.
 
+## Try it online
+
+The website version is at https://douglasisthebest1234.github.io/TabVaultActuallApp/. It sorts tabs and keeps My Vault right in your browser, so there's nothing to install. **Grab My Tabs** only works when TabVault runs on your own computer, so online you paste your tabs instead.
+
+To publish your latest changes to the website, run `npm run deploy:pages`. It builds the website version (`npm run build:pages`, into `dist-pages/`) and pushes it to the `gh-pages` branch, which GitHub Pages serves.
+
 ## Grab My Tabs
 
 Tap **Grab My Tabs** and TabVault reads every tab in the browser window it's open in, then sorts them. Nothing to paste. It works in Chrome, Safari and Edge on a Mac: the TabVault server asks the browser for its tabs through macOS (`osascript`). The first time, the Mac asks whether Terminal (or whatever ran `npm start`) may control the browser; click **OK**. If you clicked **Don't Allow** by mistake, turn it back on in System Settings → Privacy & Security → Automation.
