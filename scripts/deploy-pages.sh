@@ -1,16 +1,18 @@
 #!/bin/sh
-# Builds the website version of TabVault and publishes it to the gh-pages branch, which GitHub Pages serves.
+# Builds the website version of TabVault and publishes it. GitHub Pages serves the top folder
+# of the main branch, so the built index.html, favicon.svg and assets/ live there.
 # Run it with: npm run deploy:pages
 set -e
 cd "$(dirname "$0")/.."
-remote=$(git remote get-url origin)
 npm run build:pages
-cd dist-pages
+rm -rf assets
+cp -R dist-pages/assets dist-pages/index.html dist-pages/favicon.svg .
 touch .nojekyll # serve the files as they are
-rm -rf .git
-git init -q -b gh-pages
-git add -A
-git commit -q -m "Publish the TabVault website"
-git push -q -f "$remote" gh-pages
-rm -rf .git
-echo "Published! GitHub Pages updates in a minute or two."
+git add index.html favicon.svg assets .nojekyll
+if git diff --cached --quiet -- index.html favicon.svg assets .nojekyll; then
+  echo "The website is already up to date."
+  exit 0
+fi
+git commit -q -m "Publish the TabVault website" -- index.html favicon.svg assets .nojekyll
+git push -q
+echo "Published! The website updates in a minute or two."
