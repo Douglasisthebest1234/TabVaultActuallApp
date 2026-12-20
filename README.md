@@ -1,5 +1,9 @@
 # TabVault
 
+## ▶️ [Open TabVault](https://douglasisthebest1234.github.io/TabVaultActuallApp/)
+
+This page is the code. Click the link above to use the app.
+
 TabVault sorts a messy list of tabs into **Homework**, **School**, **Entertainment** and **Other**, so homework is always on top and easy to find. Groups you don't need right now can be locked in **My Vault** and restored later.
 
 Sorting earns ⭐ stars (a bonus star for every homework tab found) that level you up from Tab Rookie to Vault Master, with confetti along the way. Poke Vaulty the robot for a joke.
