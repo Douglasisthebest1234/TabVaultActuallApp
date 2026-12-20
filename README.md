@@ -2,7 +2,9 @@
 
 ## ▶️ [Open TabVault](https://douglasisthebest1234.github.io/TabVaultActuallApp/)
 
-This page is the code. Click the link above to use the app.
+[![TabVault sorting tabs into Homework, School and Entertainment. Click to open the app.](docs/tabvault-preview.jpg)](https://douglasisthebest1234.github.io/TabVaultActuallApp/)
+
+This page is the code. Click the picture or the link above to use the app.
 
 TabVault sorts a messy list of tabs into **Homework**, **School**, **Entertainment** and **Other**, so homework is always on top and easy to find. Groups you don't need right now can be locked in **My Vault** and restored later.
 
