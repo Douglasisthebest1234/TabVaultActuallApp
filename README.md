@@ -1,0 +1,34 @@
+# TabVault
+
+TabVault sorts a messy list of tabs into **Homework**, **School**, **Entertainment** and **Other**, so homework is always on top and easy to find. Groups you don't need right now can be locked in **My Vault** and restored later.
+
+Sorting earns ⭐ stars (a bonus star for every homework tab found) that level you up from Tab Rookie to Vault Master, with confetti along the way. Poke Vaulty the robot for a joke.
+
+Everything runs on your own computer. Nothing is loaded from the internet.
+
+## Run it
+
+```bash
+npm install
+npm run build
+npm start
+```
+
+Then open http://127.0.0.1:5173.
+
+For development with live reload, run `npm run dev` and open http://localhost:5173.
+
+## Grab My Tabs
+
+Tap **Grab My Tabs** and TabVault reads every tab in the browser window it's open in, then sorts them. Nothing to paste. It works in Chrome, Safari and Edge on a Mac: the TabVault server asks the browser for its tabs through macOS (`osascript`). The first time, the Mac asks whether Terminal (or whatever ran `npm start`) may control the browser; click **OK**. If you clicked **Don't Allow** by mistake, turn it back on in System Settings → Privacy & Security → Automation.
+
+TabVault itself, empty new tabs and browser pages like `chrome://settings` are left out. Pasting tabs into the box still works everywhere.
+
+## How it's built
+
+- `client/`: the React app (built with Vite). Vaulty the robot mascot is drawn in SVG in `client/src/components/Mascot.jsx`.
+- `server/`: a small Node server using only built-in modules. It sorts tabs (`POST /api/sort`), reads the browser's tabs (`POST /api/browser-tabs`, in `server/browserTabs.js`) and stores the vault (`GET/POST /api/vault`, `DELETE /api/vault/:id`).
+- `shared/sorter.js`: the rules that decide which group each tab goes in. Add words or websites there to teach it new things.
+- `data/vault.json`: where saved vault groups live, so they survive refreshes and restarts.
+
+Run the tests with `npm test`.
