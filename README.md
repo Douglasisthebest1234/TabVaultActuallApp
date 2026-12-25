@@ -28,7 +28,7 @@ For development with live reload, run `npm run dev` and open http://localhost:51
 
 The website version is at https://douglasisthebest1234.github.io/TabVaultActuallApp/. It sorts tabs and keeps My Vault right in your browser, so there's nothing to install. **Grab My Tabs** works on the website too while TabVault is running on your computer (`npm start`): the website asks your own TabVault for the tabs, and your browser may ask once whether the site can talk to devices on your computer or local network. Without it, just paste your tabs.
 
-To publish your latest changes to the website, run `npm run deploy:pages`. It builds the website version (`npm run build:pages`, into `dist-pages/`), copies it to the top of the repo (`index.html`, `favicon.svg`, `assets/`), and commits and pushes it, since GitHub Pages serves the top folder of `main`.
+To publish your latest changes to the website, run `npm run deploy:pages`. It builds the website version (`npm run build:pages`, into `dist-pages/`), pushes it to the `gh-pages` branch, which GitHub Pages serves, and also keeps a copy at the top of `main` (`index.html`, `favicon.svg`, `assets/`).
 
 ## Grab My Tabs
 
