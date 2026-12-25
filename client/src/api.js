@@ -2,8 +2,10 @@
 import { GROUPS, sortTabs } from '../../shared/sorter.js';
 
 // The website version (GitHub Pages, built with `npm run build:pages`) has no TabVault server,
-// so it sorts tabs and keeps the vault right here in the browser instead.
+// so it sorts tabs and keeps the vault right here in the browser instead. Only Grab My Tabs
+// needs TabVault running on your computer, because a website can't see your other tabs.
 export const ON_WEBSITE = import.meta.env.MODE === 'pages';
+const LOCAL_SERVER = 'http://127.0.0.1:5173';
 
 async function request(path, options = {}) {
   const res = await fetch(path, {
@@ -44,7 +46,22 @@ function writeVault(items) {
 
 const websiteApi = {
   grabTabs: async () => {
-    throw new Error('Grab My Tabs only works when TabVault runs on your own computer.');
+    let res;
+    try {
+      res = await fetch(`${LOCAL_SERVER}/api/browser-tabs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: '{}',
+      });
+    } catch {
+      throw new Error("I can't reach TabVault on your computer. Ask a grown-up to run npm start, then try again!");
+    }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(data.error || "TabVault on your computer didn't answer. Try again!");
+    // Leave out this page itself.
+    const here = window.location.origin + window.location.pathname;
+    const lines = data.text.split('\n').filter((line) => line && !line.includes(here));
+    return { text: lines.join('\n'), count: lines.length };
   },
   sort: async (text) => ({ groups: sortTabs(text) }),
   listVault: async () => ({ items: readVault() }),

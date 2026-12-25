@@ -27,6 +27,17 @@ const MIME = {
   '.woff2': 'font/woff2',
 };
 
+// The TabVault website on GitHub Pages may ask this server for the browser's tabs,
+// so its Grab My Tabs button works while TabVault is running on this computer.
+const WEBSITE_ORIGIN = 'https://douglasisthebest1234.github.io';
+
+function allowWebsite(req, res) {
+  if (req.headers.origin !== WEBSITE_ORIGIN) return false;
+  res.setHeader('Access-Control-Allow-Origin', WEBSITE_ORIGIN);
+  res.setHeader('Vary', 'Origin');
+  return true;
+}
+
 function sendJson(res, status, body) {
   res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' });
   res.end(JSON.stringify(body));
@@ -56,8 +67,22 @@ async function handleApi(req, res, url) {
     return sendJson(res, 200, { groups: sortTabs(text) });
   }
 
+  if (pathname === '/api/browser-tabs' && req.method === 'OPTIONS') {
+    // The browser checks with us first before the website may ask; only the TabVault website gets a yes.
+    if (!allowWebsite(req, res)) return sendJson(res, 403, { error: 'Not allowed.' });
+    res.writeHead(204, {
+      'Access-Control-Allow-Methods': 'POST',
+      'Access-Control-Allow-Headers': 'Content-Type',
+      'Access-Control-Allow-Private-Network': 'true',
+      'Access-Control-Max-Age': '600',
+    });
+    return res.end();
+  }
+
   if (pathname === '/api/browser-tabs' && req.method === 'POST') {
-    // Needing JSON means other websites can't quietly trigger this (it would need a CORS preflight).
+    // Needing JSON means other websites can't quietly trigger this (it would need a CORS preflight,
+    // which only the TabVault website passes).
+    allowWebsite(req, res);
     if (!String(req.headers['content-type']).startsWith('application/json')) {
       return sendJson(res, 415, { error: 'Send JSON.' });
     }
